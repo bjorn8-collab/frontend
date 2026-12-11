@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap positioning</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem;
+      font-family: system-ui, sans-serif;
+      color: #212529;
+      background: radial-gradient(circle at center,
+        rgb(255 255 255 / 0.13) 25vw,
+        rgb(255 255 255 / 0.09) 25vw 50vw,
+        rgb(255 255 255 / 0.06) 50vw 75vw,
+        transparent 75vw), hsl(246, 96%, 10%);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      max-width: 1140px;
+      min-height: 2700px;
+      margin-inline: auto;
+      padding: 1.5rem;
+      border: 1px solid #dc3545;
+    }
+
+    .card {
+      position: relative;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 0.25rem;
+      background: white;
+      overflow-wrap: anywhere;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.5vw, 2rem);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .fixed-column { container-type: inline-size; }
+
+    .fixed-card {
+      position: fixed;
+      width: 100cqw;
+    }
+
+    .sticky-card {
+      position: sticky;
+      top: 0;
+      margin-right: 1rem;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      transform: translate(50%, -50%);
+      padding: 0.35em 0.65em;
+      border-radius: 999px;
+      background: #dc3545;
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .bottom-card { margin-top: auto; }
+
+    @media (max-width: 767px), (max-height: 320px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+      }
+
+      .fixed-card, .sticky-card { position: relative; }
+      .fixed-card { width: auto; }
+      .sticky-card { margin-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <div class="fixed-column">
+      <div class="card fixed-card">
+        <h2>I stay in place when you scroll</h2>
+      </div>
+    </div>
+
+    <div>
+      <div class="card sticky-card">
+        <h2>I scroll with the page until I reach the top</h2>
+      </div>
+    </div>
+
+    <div class="right-column">
+      <div class="card">
+        <span class="badge">3</span>
+        <h2>I have a pill at the top right</h2>
+      </div>
+
+      <div class="card">
+        <h2>I'm a little to the right of the middle</h2>
+      </div>
+
+      <div class="card bottom-card">
+        <h2>I'm at the bottom right</h2>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
