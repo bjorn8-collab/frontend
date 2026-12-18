@@ -1,0 +1,180 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Eerste grid: de indeling van de hele pagina. */
+body {
+  display: grid;
+  min-height: 100vh;
+  gap: 16px;
+  margin: 0;
+  padding: 16px;
+  background: #edf1f5;
+  color: #17212b;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+header, nav, section, aside, main, footer, article {
+  padding: 16px;
+  border-radius: 12px;
+  align-content: center;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+header {
+  grid-area: header;
+  background: #17212b;
+  color: white;
+  letter-spacing: -1px;
+}
+
+small {
+  font-weight: 400;
+  color: #bad8f7;
+}
+
+nav {
+  grid-area: nav;
+  background: #dce8f3;
+  display: flex;
+  justify-content: center;
+  gap: 5vw;
+  flex-wrap: wrap;
+}
+
+a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover, a:focus-visible {
+  text-decoration: underline;
+}
+
+section {
+  grid-area: hero;
+  background: #ffded4;
+  padding: 24px;
+}
+
+strong {
+  font-size: 2rem;
+  letter-spacing: -1px;
+}
+
+aside {
+  grid-area: categorieen;
+  background: #e0e7ef;
+  align-content: start;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  line-height: 2;
+}
+
+/* Tweede grid: de productkaarten binnen main. */
+main {
+  grid-area: producten;
+  display: grid;
+  gap: 12px;
+  background: white;
+  align-content: stretch;
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+}
+
+/* De titel loopt van de eerste tot de laatste kolomlijn. */
+main h2 {
+  grid-column: 1 / -1;
+}
+
+.product {
+  font-weight: 600;
+  padding: 22px 10px;
+}
+
+.product img {
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.blauw {
+  background: #d9e9f8;
+}
+
+.grijs {
+  background: #e6ecf1;
+}
+
+.roze {
+  background: #fce6e0;
+}
+
+footer {
+  grid-area: footer;
+  background: #19344e;
+  color: white;
+}
+
+/* Desktop: categorieën links, drie producten per rij. */
+@media (min-width: 901px) {
+  body {
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas:
+      "header      header"
+      "nav         nav"
+      "hero        hero"
+      "categorieen producten"
+      "footer      footer";
+  }
+
+  main {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet en mobiel: categorieën boven de producten. */
+@media (max-width: 900px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "nav"
+      "hero"
+      "categorieen"
+      "producten"
+      "footer";
+  }
+
+  ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin-top: 6px;
+  }
+
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobiel: één product per rij. */
+@media (max-width: 600px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
